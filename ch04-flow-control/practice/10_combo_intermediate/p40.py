@@ -21,7 +21,59 @@ rate = 5           # 적립률 (%)
 
 # 아래에 마일리지 시스템 코드를 작성하세요
 
+# 메뉴 반복
+while True:
+    print("===== 마일리지 시스템 =====")
+    print("1. 구매 (마일리지 적립)")
+    print("2. 마일리지 사용")
+    print("3. 마일리지 조회")
+    print("4. 종료")
 
+    # 메뉴 선택
+    menu = int(input("메뉴 선택: "))
+
+    # 1번
+    if menu == 1:
+        amount = int(input("구매 금액: "))
+
+        # 적립 마일리지 계산
+        earned = amount * rate // 100
+        
+        # 구매 및 마일리지 적립
+        mileage += earned
+        total_earned += earned
+
+        print(f"{earned} 마일리지가 적립되었습니다!")
+
+    # 2번 마일리지 사용
+    elif menu == 2:
+        amount = int(input("사용할 마일리지: "))
+        
+        # 마일리지 보유 상태
+        if amount <= mileage:
+            mileage -= amount
+            total_used += amount
+
+            print(f"{amount} 마일리지를 사용했습니다.")
+            print(f"남은 마일리지: {mileage}")
+        else:
+            print(f"마일리지가 부족합니다. (보유: {mileage})")
+
+    # 3번 마일리지 조회
+    elif menu == 3:
+        print(f"보유 마일리지: {mileage}")
+        print(f"총 적립: {total_earned} / 총 사용: {total_used}")
+
+    # 종료
+    elif menu == 4:
+        print("이용해 주셔서 감사합니다.")
+        break
+
+    # 잘못된 메뉴
+    else:
+        print("잘못된 메뉴입니다.")
+        
+        
 """
 [실행 결과 예시]
 ===== 마일리지 시스템 =====
