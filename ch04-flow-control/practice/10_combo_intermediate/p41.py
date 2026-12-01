@@ -27,6 +27,48 @@ attempt = 0  # 시도 횟수
 # 아래에 숫자 야구 게임 코드를 작성하세요
 
 
+# 정답을 맞출 때까지 반복
+while True:
+    num = int(input("3자리 숫자를 입력하세요: "))
+    attempt += 1
+
+    # 입력한 숫자를 각각 자리별로 분리
+    input_1 = num // 100
+    input_2 = num // 10 % 10
+    input_3 = num % 10
+
+    strike = 0
+    ball = 0
+
+    # 스트라이크 판정
+    if input_1 == answer_d1:
+        strike += 1
+    if input_2 == answer_d2:
+        strike += 1
+    if input_3 == answer_d3:
+        strike += 1
+
+    # 볼 판정
+    if input_1 == answer_d2 or input_1 == answer_d3:
+        ball += 1
+    if input_2 == answer_d1 or input_2 == answer_d3:
+        ball += 1
+    if input_3 == answer_d1 or input_3 == answer_d2:
+        ball += 1
+
+    # 정답 확인
+    if strike == 3:
+        print("3스트라이크! 정답입니다!")
+        print(f"총 {attempt}번 만에 맞추셨습니다!")
+        break
+
+    # 결과 출력
+    elif strike == 0 and ball == 0:
+        print("아웃")
+
+    else:
+        print(f"{strike}스트라이크 {ball}볼")
+
 """
 [실행 결과 예시]
 3자리 숫자를 입력하세요: 123
