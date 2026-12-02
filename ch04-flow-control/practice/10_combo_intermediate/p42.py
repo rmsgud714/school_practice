@@ -19,7 +19,31 @@ max_chance = 3
 
 # 아래에 행운의 룰렛 게임 코드를 작성하세요
 
+# 기회 반복
+for i in range(1, max_chance + 1):
+    num = int(input(f"[{i}번째 시도] 숫자 입력: "))
 
+    # 정답, 입력값 절댓값 계산
+    diff = abs(answer - num)
+
+    # 정답
+    if num == answer:
+        print("정답입니다! 축하합니다!")
+        break
+
+    # 근접도 힌트
+    elif diff == 1:
+        print(f"아주 가까워요! (뜨거워!) (남은 기회: {max_chance - i}번)")
+
+    elif diff <= 3:
+        print(f"가까워요! (따뜻해요) (남은 기회: {max_chance - i}번)")
+
+    else:
+        print(f"멀어요... (차가워요) (남은 기회: {max_chance - i}번)")
+
+# 기회를 모두 사용했는지 확인
+else:
+    print(f"기회를 모두 사용했습니다. 정답은 {answer}이었습니다.")
 """
 [실행 결과 예시]
 === 행운의 룰렛 ===
