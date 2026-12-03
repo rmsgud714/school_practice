@@ -25,6 +25,68 @@ round_num = 1
 
 # 아래에 가위바위보 5판 3선승 코드를 작성하세요
 
+# 5번 시작
+while round_num <= 5:
+
+    print(f"\n[라운드 {round_num}]")
+    player = int(input("가위(1)/바위(2)/보(3) 입력: "))
+
+    # 라운드에 맞는 컴퓨터 숫자 정하기
+    if round_num == 1:
+        computer = com_r1
+    elif round_num == 2:
+        computer = com_r2
+    elif round_num == 3:
+        computer = com_r3
+    elif round_num == 4:
+        computer = com_r4
+    else:
+        computer = com_r5
+
+    # 숫자를 가위바위보 글자로 바꾸기
+    if player == 1:
+        player_name = "가위"
+    elif player == 2:
+        player_name = "바위"
+    else:
+        player_name = "보"
+
+    if computer == 1:
+        computer_name = "가위"
+    elif computer == 2:
+        computer_name = "바위"
+    else:
+        computer_name = "보"
+
+    # 승리, 패배, 무승부 확인
+    if player == computer:
+        print(f"나: {player_name} vs 컴퓨터: {computer_name} → 무승부")
+
+    elif (player - computer) == 1 or (player - computer) == -2:
+        player_wins += 1
+        print(f"나: {player_name} vs 컴퓨터: {computer_name} → 승리!")
+
+    else:
+        com_wins += 1
+        print(f"나: {player_name} vs 컴퓨터: {computer_name} → 패배!")
+
+    # 현재 점수 출력
+    print(f"(현재 스코어) 나 {player_wins} : {com_wins} 컴퓨터")
+
+    # 3승을 먼저 했는지 확인
+    if player_wins == 3 or com_wins == 3:
+        break
+
+    # 다음 라운드로 이동
+    round_num += 1
+
+# 최종 결과 출력
+if player_wins > com_wins:
+    print(f"\n나의 승리! ({player_wins}:{com_wins})")
+elif com_wins > player_wins:
+    print(f"\n컴퓨터의 승리! ({player_wins}:{com_wins})")
+else:
+    print(f"\n무승부! ({player_wins}:{com_wins})")
 
 """
 [실행 결과 예시]
