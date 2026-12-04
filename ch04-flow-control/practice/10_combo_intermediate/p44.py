@@ -24,7 +24,32 @@ result = ""
 
 # 아래에 시저 암호 인코딩/디코딩 코드를 작성하세요
 
+# 2이면 이동 방향 반대로 변경
+if mode == 2:
+    # 부호를 반대로 변경
+    shift = -shift
 
+# 문장의 글자 하나씩 확인
+for char in text:
+
+    # 소문자인 경우
+    if 'a' <= char <= 'z':
+        num = ord(char) - ord('a')
+        # 숫자 더하기 위해 % 26
+        num = (num + shift) % 26
+        result += chr(num + ord('a'))
+
+    # 대문자인 경우
+    elif 'A' <= char <= 'Z':
+        num = ord(char) - ord('A')
+        # 숫자 더하기 위해 % 26
+        num = (num + shift) % 26
+        result += chr(num + ord('A'))
+
+    # 알파벳이 아닌 경우
+    else:
+        result += char
+# 출력
 print("결과:", result)
 
 
