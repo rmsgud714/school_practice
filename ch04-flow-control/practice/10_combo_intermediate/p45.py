@@ -39,6 +39,50 @@ print("현재 위치:", pos)
 
 # 아래에 미로 탈출 코드를 작성하세요
 
+# 탈출할 때까지 반복
+while pos != exit_pos:
+    move = int(input("좌(1)/우(2) 입력: "))
+
+    # 왼쪽으로 이동
+    if move == 1:
+        if pos > 0:
+            pos -= 1
+            moves += 1
+        else:
+            print("더 이상 왼쪽으로 이동할 수 없습니다!")
+
+    # 오른쪽으로 이동
+    elif move == 2:
+        if pos < 9:
+            pos += 1
+            moves += 1
+        else:
+            print("더 이상 오른쪽으로 이동할 수 없습니다!")
+
+    # 함정 1 확인
+    if pos == trap1 and trap1_active == 1:
+        print("함정! 위치 0으로 되돌아갑니다!")
+        pos = 0
+        trap1_active = 0
+
+    # 보물 확인
+    elif pos == treasure and got_treasure == 0:
+        print("보물 발견! 점수 +10")
+        score += 10
+        got_treasure = 1
+
+    # 함정 2 확인
+    elif pos == trap2 and trap2_active == 1:
+        print("함정! 위치 4로 되돌아갑니다!")
+        pos = 4
+        trap2_active = 0
+
+    #  현재 위치 출력
+    print("현재 위치:", pos)
+
+# 탈출 성공, 출력
+print(f"탈출 성공! 총 이동 횟수: {moves}, 점수: {score}")
+
 
 """
 [실행 결과 예시]
