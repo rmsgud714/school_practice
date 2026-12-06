@@ -24,6 +24,62 @@ print("앞(1) 또는 뒤(2)를 맞춰보세요! (종료: 0)")
 
 # 아래에 동전 뒤집기 게임 코드를 작성하세요
 
+# 게임이 끝날 때까지 반복
+while True:
+    print()
+    print(f"[라운드 {round_num}]")
+    user = int(input("앞(1)/뒤(2) 입력: "))
+
+    # 0을 입력하면 게임 종료
+    if user == 0:
+        break
+
+    # 홀수 라운드는 앞, 짝수 라운드는 뒤
+    if round_num % 2 == 1:
+        coin = 1
+    else:
+        coin = 2
+
+    # 3의 배수 라운드는 동전 결과 반대로 변경
+    if round_num % 3 == 0:
+        if coin == 1:
+            coin = 2
+        else:
+            coin = 1
+
+    # 동전 결과를 글자로 변경
+    if coin == 1:
+        coin_name = "앞"
+    else:
+        coin_name = "뒤"
+
+    # 게임 횟수 1 증가
+    total_games += 1
+
+    # 정답인지 확인
+    if user == coin:
+        streak += 1          # 정답 횟수 증가
+        total_correct += 1   # 총 정답 횟수 증가
+
+        # 최대 연속 정답 기록 갱신
+        if streak > best_streak:
+            best_streak = streak
+
+        print(f"동전: {coin_name}! 정답! (연속 {streak}회)")
+
+    else:
+        streak = 0
+        print(f"동전: {coin_name}! 틀렸습니다! (연속 기록 초기화)")
+
+    # 다음 라운드로 이동
+    round_num += 1
+
+# 최종 결과 출력
+print()
+print("=== 게임 결과 ===")
+print(f"총 게임: {total_games}회")
+print(f"정답: {total_correct}회")
+print(f"최대 연속 정답: {best_streak}회")
 
 """
 [실행 결과 예시]
