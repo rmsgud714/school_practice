@@ -18,7 +18,7 @@ text2 = "I love coding"
 text3 = "Practice makes perfect"
 
 total_correct = 0  # 전체 맞은 글자
-total_chars = 0    # 전체 글자 수
+total_char = 0    # 전체 글자 수
 round_num = 1
 
 print("=== 타자 연습 ===")
@@ -27,6 +27,40 @@ print("표시된 문장을 정확히 입력하세요!\n")
 # 아래에 타자 연습 코드를 작성하세요
 # 3개의 문장에 대해 각각 정확도를 구하고 전체 정확도도 출력합니다.
 
+# 문장 대입
+for original in [text1, text2, text3]:
+    
+    print(f"[{round_num}번 문장] {original}")
+    # 입력받기
+    user_text = input("입력: ")
+
+    correct = 0  # 이번 문장에서 맞은 글자 수
+
+    # 두 문장 중 짧은 길이만큼 비교
+    compare_len = min(len(original), len(user_text))
+
+    # 짧은 길이만큼 반복
+    for index in range(compare_len):
+        if original[index] == user_text[index]:
+            correct += 1
+
+    # 원본 길이 기준으로 정확도 계산
+    accuracy = correct / len(original) * 100
+
+    print(f"정확도: {accuracy:.1f}% ({correct}/{len(original)} 글자)\n")
+
+    # 전체 결과에 이번 문장 결과 더하기
+    total_correct += correct
+    total_char += len(original)
+
+    # 다음 반복 += 1
+    round_num += 1
+
+# 전체 정확도 계산
+total_accuracy = total_correct / total_char * 100
+
+print("=== 최종 결과 ===")
+print(f"전체 정확도: {total_accuracy:.1f}% ({total_correct}/{total_char} 글자)")
 
 """
 [실행 결과 예시]
