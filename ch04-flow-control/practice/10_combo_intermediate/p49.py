@@ -22,10 +22,43 @@ treasure = 42  # 보물 위치
 attempt = 0
 prev_diff = 100  # 이전 거리 (초기값: 큰 수)
 
+
+
 print("=== 보물 찾기 ===")
 print("1~100 사이에 보물이 숨겨져 있습니다!")
 
-# 아래에 보물 찾기 코드를 작성하세요
+# 보물을 찾을 때까지 반복
+while prev_diff != 0:
+
+    attempt += 1
+    pos = int(input("위치를 추측하세요: "))
+
+    # 이전 거리 저장
+    old_diff = prev_diff
+
+    # 절댓값을 if문으로 구하기
+    if pos - treasure < 0:
+        prev_diff = (pos - treasure) * -1
+    else:
+        prev_diff = pos - treasure
+
+    # 차이별 출력
+    if prev_diff == 0:
+        print(f"보물을 찾았습니다! (시도: {attempt}회)")
+    elif 1 <= prev_diff <= 5:
+        print(f"뜨거워! 아주 가까워요! (시도: {attempt}회)")
+    elif 6 <= prev_diff <= 15:
+        print(f"따뜻해요! 근처에 있어요! (시도: {attempt}회)")
+    elif 16 <= prev_diff <= 30:
+        print(f"미지근해요... (시도: {attempt}회)")
+    else:
+        print(f"차가워요! 멀리 있어요! (시도: {attempt}회)")
+
+    # 이전 추측보다 가까워졌는지 확인
+    if prev_diff < old_diff and prev_diff != 0:
+        print("점점 가까워지고 있어요!")
+
+print(f"축하합니다! 총 {attempt}번 만에 보물을 찾았습니다!")
 
 
 """
