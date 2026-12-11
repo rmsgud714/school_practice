@@ -32,7 +32,75 @@ print("당신은 신비한 던전에 들어왔습니다...")
 print("HP:", hp)
 
 # 아래에 텍스트 어드벤처 게임 코드를 작성하세요
+while game_over == 0:
 
+    # 방 1
+    if current_room == 1:
+        print("\n--- 방 1: 시작의 방 ---")
+        print("두 개의 문이 보입니다.")
+        print("(1) 왼쪽 문  (2) 오른쪽 문")
+
+        choice = int(input("선택: "))
+
+        if choice == 1:
+            current_room = 2
+
+        elif choice == 2:
+            print("오른쪽 문에 함정이 있었습니다! HP -20")
+            hp -= 20
+            print("HP:", hp)
+            current_room = 2
+
+    # 방 2 보물
+    elif current_room == 2:
+        print("\n--- 방 2: 보물의 방 ---")
+        print("낡은 상자가 하나 있습니다.")
+        print("(1) 상자 열기  (2) 그냥 지나가기")
+
+        choice = int(input("선택: "))
+
+        if choice == 1:
+            print("상자에서 열쇠를 발견했습니다!")
+            has_key = 1
+
+        current_room = 3
+
+    # 방 3 최종 
+    elif current_room == 3:
+        print("\n--- 방 3: 최종 방 ---")
+        print("거대한 잠긴 문이 보입니다.")
+
+        # 열쇠를 가지고 있는 경우
+        if has_key == 1:
+            print("열쇠로 문을 열었습니다!")
+            print("\n축하합니다! 던전에서 탈출했습니다!")
+            print("남은 HP:", hp)
+            game_over = 1
+
+        # 열쇠가 없는 경우
+        else:
+            print("문이 열리지 않습니다!")
+            print("(1) 돌아가기  (2) 문 부수기")
+
+            choice = int(input("선택: "))
+
+            if choice == 1:
+                current_room = 2
+
+            elif choice == 2:
+                print("문을 부수는 데 성공했지만 HP -50")
+                hp -= 50
+                print("HP:", hp)
+
+                # 체력이 남아 있는지 확인
+                if hp > 0:
+                    print("\n축하합니다! 던전에서 탈출했습니다!")
+                    print("남은 HP:", hp)
+                    game_over = 1
+                else:
+                    print("\n체력이 부족합니다!")
+                    print("게임 오버!")
+                    game_over = 1
 
 """
 [실행 결과 예시]
