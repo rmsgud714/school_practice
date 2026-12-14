@@ -17,6 +17,21 @@
 n = int(input("N을 입력하세요: "))
 # 아래에 코드를 작성하세요
 
+# 1부터 n+1까지 숫자 확인
+for i in range(1, n + 1):
+    num = i
+    total = 0
+
+    # 각 자릿수의 합 구하기
+    while num > 0:
+        digit = num % 10
+        total += digit
+        num //= 10
+
+    # 나누어 떨어지는지 확인
+    if i % total == 0:
+        print(i)
+
 
 """
 [실행 결과 예시]
