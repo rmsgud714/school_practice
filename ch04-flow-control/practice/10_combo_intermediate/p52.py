@@ -19,7 +19,31 @@
 n = int(input("자릿수 N을 입력하세요: "))
 # 아래에 코드를 작성하세요
 
+# n자리 숫자 제곱값 작성
+if n == 1:
+    start = 1
+else:
+    start = 10 ** (n - 1)
 
+# 끝
+end = 10 ** n
+
+# n자리 숫자 모두 확인
+for i in range(start, end):
+    num = i
+    total = 0
+
+    # 각 자릿수를 n제곱하여 더하기
+    while num > 0:
+        
+        digit = num % 10
+        total += digit ** n
+        num //= 10
+
+    # 계산한 값이 원래 숫자와 같은지 확인
+    if total == i:
+        print(i)
+        
 """
 [실행 결과 예시]
 자릿수 N을 입력하세요: 3
