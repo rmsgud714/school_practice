@@ -19,6 +19,32 @@
 num = int(input("양의 정수를 입력하세요: "))
 # 아래에 코드를 작성하세요
 
+# 문자형으로 바꾼 뒤 앞뒤가 같은지 확인
+if str(num) == str(num)[::-1]:
+    print(f"이미 회문입니다: {num}")
+
+else:
+    step = 0
+
+    # 회문이 될 때까지 반복
+    while str(num) != str(num)[::-1]:
+
+        # 현재 숫자 뒤집기
+        reverse = int(str(num)[::-1])
+
+        # 현재 숫자와 뒤집은 숫자 더하기
+        result = num + reverse
+
+        step += 1
+
+        # 결과 출력
+        print(f"단계 {step}: {num} + {reverse} = {result}")
+
+        # 숫자 갱신
+        num = result
+
+    # 회문 완성 결과 출력
+    print(f"회문 완성: {num} ({step}단계)")
 
 """
 [실행 결과 예시]
