@@ -18,7 +18,26 @@ x 오름차순으로 출력합니다.
 a, b, c = map(int, input("a b c를 입력하세요: ").split())
 # 아래에 코드를 작성하세요
 
+# 플레그 선언
+found = False
 
+# 0부터 100까지 반복
+for x in range(101):
+    # b로 나누어 떨어지는지 확인
+    if (c - a * x) % b == 0:
+        y = (c - a * x) // b
+
+        #y가 0 이상 100 이하인지 확인
+        if 0 <= y <= 100:
+            print(f"x={x}, y={y}")
+            
+            found = True
+
+# 해가 없는 경우
+if found == False:
+    print("해가 없습니다")
+
+    
 """
 [실행 결과 예시]
 a b c를 입력하세요: 2 3 12
