@@ -17,6 +17,19 @@
 n = int(input("N을 입력하세요: "))
 # 아래에 코드를 작성하세요
 
+# 변수 초기화
+sum = 0
+total_sum = 0
+
+# 1, n + 1번 반복
+for index in range(1, n + 1):
+    sum += index
+    total_sum += sum
+
+    print(f"T({index}) = {sum}")
+
+# 출력
+print(f"합계: {total_sum}")
 
 """
 [실행 결과 예시]
