@@ -22,6 +22,38 @@
 num = int(input("양의 정수를 입력하세요: "))
 # 아래에 코드를 작성하세요
 
+# 변수 초기화
+first_num = num
+count = 0
+
+# 최대 제한 횟수 100번, 1이면 종료
+while num != 1 and count < 100:
+    total = 0
+    temp = num
+    
+    # 제곱값 구하기
+    while temp > 0:
+        
+        a = temp % 10
+        # 제곱 더하기
+        total += a ** 2
+        # 마지막 수 제거
+        temp = temp // 10
+
+    # 카운트
+    count += 1
+    
+    print(f"단계 {count}: {num} → {total}")
+
+    # 저장
+    num = total
+
+# 출력
+if num == 1:
+    print(f"{first_num}은(는) 행복한 수입니다!")
+else:
+    print(f"{first_num}은(는) 행복한 수가 아닙니다.")
+
 
 """
 [실행 결과 예시]
