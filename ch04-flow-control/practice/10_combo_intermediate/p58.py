@@ -22,6 +22,28 @@
 num = int(input("양의 정수를 입력하세요: "))
 # 아래에 코드를 작성하세요
 
+count = 1
+
+# 두 자릿수 이상인 경우 반복
+while num >= 10:
+    total = 0
+    cal = ""
+
+    # 각 자릿수를 하나씩 가져오기
+    for index in str(num):
+        total += int(index)
+        # 문자열로 넣기
+        cal += index + "+"
+
+    # 맨끝 + 제거
+    cal = cal[:-1]
+
+    print(f"단계 {count}: 자릿수 합 계산 {cal} → {total}")
+
+    num = total
+    count += 1
+
+print(f"디지털 근: {num}")
 
 """
 [실행 결과 예시]
