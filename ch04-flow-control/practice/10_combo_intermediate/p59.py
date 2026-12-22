@@ -19,6 +19,42 @@
 n = int(input("N을 입력하세요: "))
 # 아래에 코드를 작성하세요
 
+num_list = []
+before = 0
+max_num = 0
+
+# 소수 찾기
+for num in range(2, n + 1):
+    # 플레그 선언
+    prime = True
+
+    # False가 되는 즉시 break
+    for i in range(2, num):
+        if num % i == 0:
+            prime = False
+            break
+        
+    # 소수인 경우 추가
+    if prime:
+        num_list.append(num)
+
+        # 이전 소수가 없으면 계산X
+        if before != 0:
+            
+            # 간격 구하기
+            gap = num - before
+
+            # 최대 간격인 경우 저장
+            if gap > max_num:
+                max_num = gap
+                a = before
+                b = num
+        # 숫자 동기화
+        before = num
+
+# 출력
+print("소수 목록:", *num_list)
+print(f"최대 간격: {a}과 {b} 사이 (간격: {max_num})")
 
 """
 [실행 결과 예시]
