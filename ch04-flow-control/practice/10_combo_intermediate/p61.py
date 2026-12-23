@@ -19,6 +19,26 @@ n = int(input("N을 입력하세요: "))
 nums = input("정수들을 입력하세요: ")
 # 아래에 코드를 작성하세요
 
+current_sum = 0
+max_sum = -1000000000
+
+# 숫자 대입
+for num in nums.split():
+    # 숫자형으로 변환
+    num = int(num)
+
+    # 지금 숫자가 더 큰 경우
+    if current_sum + num < num:
+        current_sum = num
+    else: # 새로 갱신
+        current_sum = current_sum + num
+        
+  # 최대 합계 갱신
+    if current_sum > max_sum:
+        max_sum = current_sum
+        
+# 출력
+print(max_sum)
 
 """
 [실행 결과 예시]
