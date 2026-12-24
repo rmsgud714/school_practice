@@ -15,6 +15,27 @@ n = int(input("N을 입력하세요: "))
 nums = input("정수들을 입력하세요: ")
 # 아래에 코드를 작성하세요
 
+# 무한 음수
+max_num = float('-inf')
+
+# 첫 번째 숫자 선택
+for index, num in enumerate(nums.split()):
+    num = int(num)
+
+    # 두 번째 숫자 선택
+    for index2, num2 in enumerate(nums.split()):
+        num2 = int(num2)
+
+        # 숫자가 다른 경우
+        if index != index2:
+            cal = num * num2
+            
+            # 최댓값보다 큰 경우
+            if cal > max_num:
+                max_num = cal
+
+# 출력
+print(max_num)
 
 """
 [실행 결과 예시]
