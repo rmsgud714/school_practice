@@ -19,6 +19,29 @@ n = int(input("N을 입력하세요: "))
 nums = input("정수들을 입력하세요: ")
 # 아래에 코드를 작성하세요
 
+before = int(nums[0])
+count = 1
+max_num = 1
+
+# 두 번째 숫자부터 확인
+for i in range(1, n):
+    num = int(nums[i])
+
+    # 이전 숫자보다 큰 경우
+    if num > before:
+        count += 1
+    else:
+        count = 1
+
+    # 증가 구간이 max보다 긴 경우
+    if count > max_num:
+        max_num = count
+
+    # 저장
+    before = num
+
+# 출력
+print(max_num)
 
 """
 [실행 결과 예시]
